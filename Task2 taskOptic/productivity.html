@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity | TaskOptic</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/productivity.css">
+
+    <script src="js/theme.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">
+            <img src="assets/TO logo.png" alt="TaskOptic logo">
+            </span>
+            <span class="brand-name">Task<span>Optic</span></span>
+        </a>
+
+        <div class="sidebar-content">
+            <div class="nav-group">
+                <p class="nav-heading">MAIN MENU</p>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link" data-page="dashboard">
+                        <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                    </a>
+                    <a href="my-tasks.html" class="nav-link" data-page="tasks">
+                        <i data-lucide="list-checks"></i><span>My Tasks</span>
+                        
+                    </a>
+                    <a href="calendar.html" class="nav-link" data-page="calendar">
+                        <i data-lucide="calendar-days"></i><span>Calendar</span>
+                    </a>
+                    <a href="today.html" class="nav-link" data-page="today">
+                        <i data-lucide="sun"></i><span>Today</span>
+                    </a>
+                    <a href="kanban.html" class="nav-link" data-page="kanban">
+                        <i data-lucide="columns-3"></i><span>Kanban Board</span>
+                    </a>
+                    <a href="productivity.html" class="nav-link active" data-page="productivity">
+                        <i data-lucide="chart-no-axes-combined"></i><span>Productivity</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group personal-group">
+                <p class="nav-heading">PERSONAL</p>
+                <nav class="nav-links">
+                    <a href="recycle-bin.html" class="nav-link" data-page="recycle">
+                        <i data-lucide="trash-2"></i><span>Recycle Bin</span>
+                    </a>
+                    <a href="settings.html" class="nav-link" data-page="settings">
+                        <i data-lucide="settings"></i><span>Settings</span>
+                    </a>
+                    <a href="profile.html" class="nav-link" data-page="profile">
+                        <i data-lucide="user-round"></i><span>Profile</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-tip">
+                <div class="tip-icon"><i data-lucide="lightbulb"></i></div>
+                <h4>Stay focused!</h4>
+                <p>Small steps every day lead to big results.</p>
+                <div class="tip-decoration"></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+    <div class="topbar-left">
+        <div class="breadcrumb">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right"></i>
+            <strong>Productivity</strong>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" id="dashboard-search"
+                placeholder="Search tasks & projects..."
+                aria-label="Search tasks" autocomplete="off">
+            <span class="search-shortcut">/</span>
+        </div>
+
+        <button class="icon-button theme-toggle" id="theme-toggle"
+            aria-label="Switch theme" title="Switch theme">
+            <i data-lucide="moon" class="theme-icon"></i>
+        </button>
+
+        <button class="icon-button notification-button"
+            id="notification-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot" id="notification-dot"></span>
+        </button>
+
+        <div class="profile-mini">
+            <div class="avatar">H</div>
+            <div class="profile-mini-info">
+                <strong>My Workspace</strong>
+                <span>Personal account</span>
+            </div>
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </div>
+</header>
+
+        <section class="productivity-page">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">YOUR PERFORMANCE</span>
+                    <h1>Productivity<span class="heading-period">.</span></h1></h1>
+                    <p>Track your progress, celebrate your wins and keep improving.</p>
+                </div>
+
+                <div class="period-control">
+                    <span>Overview</span>
+                    <strong id="current-period">This week</strong>
+                </div>
+            </div>
+
+            <!-- OVERVIEW -->
+
+            <section class="overview-grid">
+
+                <div class="completion-card">
+                    <div class="card-topline">
+                        <div>
+                            <span class="card-label">OVERALL COMPLETION</span>
+                            <h2>Task Progress</h2>
+                        </div>
+                        <span class="gauge-icon">◉</span>
+                    </div>
+
+                    <div class="gauge-container">
+                        <svg class="completion-gauge" viewBox="0 0 320 195">
+                            <defs>
+                                <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#2454A4"/>
+                                    <stop offset="100%" stop-color="#80A9F0"/>
+                                </linearGradient>
+                                <filter id="gauge-glow" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feGaussianBlur stdDeviation="5"/>
+                                </filter>
+                            </defs>
+
+                            <path class="gauge-track"
+                                d="M 35 155 A 125 125 0 0 1 285 155"/>
+
+                            <path class="gauge-glow"
+                                d="M 35 155 A 125 125 0 0 1 285 155"/>
+
+                            <path class="gauge-progress"
+                                d="M 35 155 A 125 125 0 0 1 285 155"/>
+
+                            <text x="160" y="119" class="gauge-value" id="gauge-percentage">0%</text>
+                            <text x="160" y="143" class="gauge-caption">TASKS COMPLETED</text>
+                        </svg>
+                    </div>
+
+                    <div class="gauge-footer">
+                        <span><i class="legend-dot completed-dot"></i> Completed</span>
+                        <span><i class="legend-dot pending-dot"></i> Remaining</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card blue-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon">✓</div>
+                            <span class="stat-trend">Completed</span>
+                        </div>
+                        <h2 class="stat-number" id="completed-count">0</h2>
+                        <p>Tasks Completed</p>
+                        <div class="stat-decoration"></div>
+                    </div>
+
+                    <div class="stat-card green-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon">◷</div>
+                            <span class="stat-trend">In progress</span>
+                        </div>
+                        <h2 class="stat-number" id="pending-count">0</h2>
+                        <p>Tasks Pending</p>
+                        <div class="stat-decoration"></div>
+                    </div>
+
+                    <div class="stat-card orange-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon">✦</div>
+                            <span class="stat-trend">Consistency</span>
+                        </div>
+                        <h2 class="stat-number" id="streak-count">0</h2>
+                        <p>Day Streak</p>
+                        <div class="stat-decoration"></div>
+                    </div>
+
+                    <div class="stat-card purple-card">
+                        <div class="stat-card-top">
+                            <div class="stat-icon">◎</div>
+                            <span class="stat-trend">This week</span>
+                        </div>
+                        <h2 class="stat-number" id="weekly-count">0</h2>
+                        <p>Weekly Completions</p>
+                        <div class="stat-decoration"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- WEEKLY ACTIVITY -->
+
+            <section class="analytics-grid">
+
+                <div class="analytics-card weekly-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Weekly Activity</h2>
+                            <p>Your task completion throughout the week</p>
+                        </div>
+                        <span class="section-icon">▥</span>
+                    </div>
+
+                    <div class="weekly-chart" id="weekly-chart"></div>
+                </div>
+
+                <div class="analytics-card category-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Category Breakdown</h2>
+                            <p>Completed tasks by category</p>
+                        </div>
+                        <span class="section-icon">◉</span>
+                    </div>
+
+                    <div class="category-list" id="category-breakdown"></div>
+                </div>
+
+            </section>
+
+            <!-- MONTHLY ACTIVITY -->
+
+            <section class="analytics-card monthly-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Monthly Productivity</h2>
+                        <p>Your completed tasks over the last six months</p>
+                    </div>
+                    <span class="section-icon">⌁</span>
+                </div>
+
+                <div class="monthly-chart" id="monthly-chart"></div>
+            </section>
+
+            <!-- GOAL AND ACHIEVEMENTS -->
+
+            <section class="bottom-grid">
+
+                <div class="analytics-card goal-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Daily Goal</h2>
+                            <p>Keep moving towards your daily target</p>
+                        </div>
+                        <span class="section-icon">◎</span>
+                    </div>
+
+                    <div class="goal-content">
+                        <div class="goal-number">
+                            <strong id="goal-completed">0</strong>
+                            <span>/ <span id="goal-target">5</span> tasks</span>
+                        </div>
+
+                        <div class="goal-progress-track">
+                            <div class="goal-progress-fill" id="goal-progress"></div>
+                        </div>
+
+                        <p id="goal-message">Start completing tasks to reach your daily goal.</p>
+                    </div>
+                </div>
+
+                <div class="analytics-card achievement-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Achievements</h2>
+                            <p>Milestones from your productivity journey</p>
+                        </div>
+                        <span class="section-icon">✧</span>
+                    </div>
+
+                    <div class="achievement-list" id="achievement-list"></div>
+                </div>
+
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+<script src="js/productivity.js"></script>
+</body>
+</html>

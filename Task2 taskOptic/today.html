@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today | TaskOptic</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/today.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ORIGINAL TASKOPTIC SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">
+            <img src="assets/TO logo.png" alt="TaskOptic logo">
+            </span>
+            <span class="brand-name">Task<span>Optic</span></span>
+        </a>
+
+        <div class="sidebar-content">
+
+            <div class="nav-group">
+                <p class="nav-heading">MAIN MENU</p>
+
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link" data-page="dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="my-tasks.html" class="nav-link" data-page="tasks">
+                        <i data-lucide="list-checks"></i>
+                        <span>My Tasks</span>
+                        
+                    </a>
+
+                    <a href="calendar.html" class="nav-link" data-page="calendar">
+                        <i data-lucide="calendar-days"></i>
+                        <span>Calendar</span>
+                    </a>
+
+                    <a href="today.html" class="nav-link active" data-page="today">
+                        <i data-lucide="sun"></i>
+                        <span>Today</span>
+                    </a>
+
+                    <a href="kanban.html" class="nav-link" data-page="kanban">
+                        <i data-lucide="columns-3"></i>
+                        <span>Kanban Board</span>
+                    </a>
+
+                    <a href="productivity.html" class="nav-link" data-page="productivity">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                        <span>Productivity</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group personal-group">
+                <p class="nav-heading">PERSONAL</p>
+
+                <nav class="nav-links">
+                    <a href="recycle-bin.html" class="nav-link" data-page="recycle">
+                        <i data-lucide="trash-2"></i>
+                        <span>Recycle Bin</span>
+                    </a>
+
+                    <a href="settings.html" class="nav-link" data-page="settings">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
+
+                    <a href="profile.html" class="nav-link" data-page="profile">
+                        <i data-lucide="user-round"></i>
+                        <span>Profile</span>
+                    </a>
+                </nav>
+            </div>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-tip">
+                <div class="tip-icon">
+                    <i data-lucide="lightbulb"></i>
+                </div>
+                <h4>Stay focused!</h4>
+                <p>Small steps every day lead to big results.</p>
+                <div class="tip-decoration"></div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+    <div class="topbar-left">
+        <div class="breadcrumb">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right"></i>
+            <strong>Today</strong>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" id="dashboard-search"
+                placeholder="Search tasks & projects..."
+                aria-label="Search tasks" autocomplete="off">
+            <span class="search-shortcut">/</span>
+        </div>
+
+        <button class="icon-button theme-toggle" id="theme-toggle"
+            aria-label="Switch theme" title="Switch theme">
+            <i data-lucide="moon" class="theme-icon"></i>
+        </button>
+
+        <button class="icon-button notification-button"
+            id="notification-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot" id="notification-dot"></span>
+        </button>
+
+        <div class="profile-mini">
+            <div class="avatar">H</div>
+            <div class="profile-mini-info">
+                <strong>My Workspace</strong>
+                <span>Personal account</span>
+            </div>
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </div>
+</header>
+
+
+        <!-- TODAY PAGE -->
+        <section class="today-page">
+
+            <!-- HERO -->
+            <div class="today-hero">
+
+                <div class="hero-content">
+                    <span class="today-eyebrow">
+                        <i data-lucide="sun"></i>
+                        YOUR DAILY COMMAND CENTER
+                    </span>
+
+                    <h1 id="greeting">Good day!</h1>
+
+                    <p id="heroMessage">
+                        Make today count. One task at a time.
+                    </p>
+
+                    <div class="hero-date">
+                        <i data-lucide="calendar-days"></i>
+                        <span id="currentDate">Loading date...</span>
+                    </div>
+
+                    <button class="hero-add-btn" id="quickAddButton">
+                        <i data-lucide="plus"></i>
+                        Add a task for today
+                    </button>
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div>
+                    <div class="hero-orbit orbit-three"></div>
+                    <div class="hero-sun">
+                        <i data-lucide="sun"></i>
+                    </div>
+                    <div class="hero-star star-one">✦</div>
+                    <div class="hero-star star-two">✧</div>
+                    <div class="hero-star star-three">✦</div>
+                </div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+            <div class="today-stats">
+
+                <article class="today-stat-card stat-total">
+                    <div class="stat-card-top">
+                        <span class="stat-icon">
+                            <i data-lucide="layers"></i>
+                        </span>
+                        <span class="stat-caption">YOUR SCHEDULE</span>
+                    </div>
+                    <h2 id="todayTotal">0</h2>
+                    <p>Tasks due today</p>
+                    <div class="stat-decoration"></div>
+                </article>
+
+                <article class="today-stat-card stat-completed">
+                    <div class="stat-card-top">
+                        <span class="stat-icon">
+                            <i data-lucide="check-circle-2"></i>
+                        </span>
+                        <span class="stat-caption">ACCOMPLISHED</span>
+                    </div>
+                    <h2 id="todayCompleted">0</h2>
+                    <p>Completed today</p>
+                    <div class="stat-decoration"></div>
+                </article>
+
+                <article class="today-stat-card stat-pending">
+                    <div class="stat-card-top">
+                        <span class="stat-icon">
+                            <i data-lucide="clock-3"></i>
+                        </span>
+                        <span class="stat-caption">STILL TO GO</span>
+                    </div>
+                    <h2 id="todayPending">0</h2>
+                    <p>Tasks remaining today</p>
+                    <div class="stat-decoration"></div>
+                </article>
+
+                <article class="today-stat-card stat-overdue">
+                    <div class="stat-card-top">
+                        <span class="stat-icon">
+                            <i data-lucide="alert-circle"></i>
+                        </span>
+                        <span class="stat-caption">NEEDS ATTENTION</span>
+                    </div>
+                    <h2 id="todayOverdue">0</h2>
+                    <p>Overdue tasks</p>
+                    <div class="stat-decoration"></div>
+                </article>
+
+            </div>
+
+
+            <!-- PROGRESS AND DAILY GOAL -->
+            <div class="today-feature-grid">
+
+                <article class="today-panel progress-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-eyebrow">YOUR MOMENTUM</span>
+                            <h2>Today's Progress</h2>
+                        </div>
+                        <span class="panel-icon">
+                            <i data-lucide="trending-up"></i>
+                        </span>
+                    </div>
+
+                    <div class="progress-content">
+
+                        <div class="progress-ring" id="progressRing">
+                            <svg viewBox="0 0 180 180">
+                                <circle
+                                    class="ring-track"
+                                    cx="90"
+                                    cy="90"
+                                    r="76"
+                                />
+                                <circle
+                                    class="ring-value"
+                                    id="progressCircle"
+                                    cx="90"
+                                    cy="90"
+                                    r="76"
+                                />
+                            </svg>
+
+                            <div class="ring-center">
+                                <strong id="progressPercent">0%</strong>
+                                <span>COMPLETED</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-details">
+                            <h3 id="progressTitle">A fresh start!</h3>
+                            <p id="progressDescription">
+                                Complete your first task to build momentum.
+                            </p>
+
+                            <div class="progress-mini">
+                                <div>
+                                    <span>Completed</span>
+                                    <strong id="progressDone">0</strong>
+                                </div>
+                                <div>
+                                    <span>Remaining</span>
+                                    <strong id="progressLeft">0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="today-panel goal-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-eyebrow">DAILY CHALLENGE</span>
+                            <h2>Your Daily Goal</h2>
+                        </div>
+                        <span class="panel-icon goal-icon">
+                            <i data-lucide="target"></i>
+                        </span>
+                    </div>
+
+                    <div class="goal-number">
+                        <strong id="goalCompleted">0</strong>
+                        <span>/ <span id="goalTarget">5</span> tasks</span>
+                    </div>
+
+                    <div class="goal-track">
+                        <div class="goal-fill" id="goalFill"></div>
+                    </div>
+
+                    <div class="goal-footer">
+                        <span id="goalMessage">Keep moving forward!</span>
+                        <span id="goalPercentage">0%</span>
+                    </div>
+
+                    <div class="goal-celebration" id="goalCelebration">
+                        <span>✦</span>
+                        Daily goal achieved! Amazing work.
+                        <span>✦</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- TODAY TASKS AND PRIORITIES -->
+            <div class="today-main-grid">
+
+                <section class="today-panel tasks-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-eyebrow">STAY ON TRACK</span>
+                            <h2>Today's Tasks</h2>
+                            <p>Everything you need to get done today.</p>
+                        </div>
+
+                        <span class="task-count-badge" id="todayTaskBadge">0 tasks</span>
+                    </div>
+
+                    <div class="today-task-list" id="todayTaskList"></div>
+
+                </section>
+
+
+                <section class="today-panel priority-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-eyebrow">FOCUS FIRST</span>
+                            <h2>Priority Focus</h2>
+                            <p>Give your attention to what matters.</p>
+                        </div>
+
+                        <span class="panel-icon priority-icon">
+                            <i data-lucide="zap"></i>
+                        </span>
+                    </div>
+
+                    <div class="priority-list" id="priorityList"></div>
+
+                </section>
+
+            </div>
+
+
+            <!-- OVERDUE AND UPCOMING -->
+            <div class="today-bottom-grid">
+
+                <section class="today-panel overdue-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-eyebrow">CATCH UP</span>
+                            <h2>Overdue Tasks</h2>
+                        </div>
+
+                        <span class="panel-icon overdue-icon">
+                            <i data-lucide="alert-triangle"></i>
+                        </span>
+                    </div>
+
+                    <div class="secondary-task-list" id="overdueList"></div>
+
+                </section>
+
+
+                <section class="today-panel upcoming-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-eyebrow">LOOK AHEAD</span>
+                            <h2>Coming Up</h2>
+                        </div>
+
+                        <span class="panel-icon upcoming-icon">
+                            <i data-lucide="calendar-clock"></i>
+                        </span>
+                    </div>
+
+                    <div class="secondary-task-list" id="upcomingList"></div>
+
+                </section>
+
+            </div>
+
+
+            <!-- COMPLETED TODAY -->
+            <section class="today-panel completed-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">YOUR WINS</span>
+                        <h2>Completed Today</h2>
+                        <p>Every finished task is progress worth celebrating.</p>
+                    </div>
+
+                    <span class="panel-icon completed-icon">
+                        <i data-lucide="trophy"></i>
+                    </span>
+                </div>
+
+                <div class="completed-list" id="completedTodayList"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- QUICK ADD MODAL -->
+<div class="today-modal-overlay" id="todayModal">
+
+    <div class="today-modal">
+
+        <div class="modal-heading">
+            <div>
+                <span class="section-eyebrow">MAKE IT HAPPEN</span>
+                <h2>Add Today's Task</h2>
+            </div>
+
+            <button type="button" id="closeTodayModal" class="modal-close">
+                &times;
+            </button>
+        </div>
+
+        <form id="todayTaskForm">
+
+            <div class="today-form-group">
+                <label for="newTaskTitle">Task title</label>
+                <input
+                    type="text"
+                    id="newTaskTitle"
+                    placeholder="What do you need to accomplish?"
+                    required
+                >
+            </div>
+
+            <div class="today-form-group">
+                <label for="newTaskDescription">Description</label>
+                <textarea
+                    id="newTaskDescription"
+                    rows="3"
+                    placeholder="Add a little more detail..."
+                ></textarea>
+            </div>
+
+            <div class="today-form-row">
+
+                <div class="today-form-group">
+                    <label for="newTaskCategory">Category</label>
+                    <select id="newTaskCategory">
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                    </select>
+                </div>
+
+                <div class="today-form-group">
+                    <label for="newTaskPriority">Priority</label>
+                    <select id="newTaskPriority">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="today-modal-actions">
+                <button type="button" class="today-cancel-btn" id="cancelTodayModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="today-save-btn">
+                    <i data-lucide="plus"></i>
+                    Create Task
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+<script src="js/today.js"></script>
+
+</body>
+</html>

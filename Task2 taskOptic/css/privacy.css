@@ -1,0 +1,332 @@
+
+/* =========================================
+   TASKOPTIC PRIVACY & SECURITY PAGE
+========================================= */
+
+.privacy-page {
+    max-width: 1050px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 23px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+.back-link svg {
+    width: 17px;
+    height: 17px;
+}
+
+.privacy-section {
+    padding: 24px;
+    margin-bottom: 19px;
+}
+
+.privacy-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.privacy-heading-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.privacy-heading-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.privacy-section-heading h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+}
+
+.privacy-section-heading p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* VISIBILITY OPTIONS */
+
+.visibility-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.visibility-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid var(--border, #DCE2EA);
+    border-radius: 10px;
+    background: var(--surface-secondary);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.visibility-option:hover {
+    border-color: var(--primary);
+}
+
+.visibility-option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.visibility-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.visibility-option-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.visibility-option:has(input:checked) .visibility-option-icon {
+    background: var(--primary);
+    color: white;
+}
+
+.visibility-option-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.visibility-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.visibility-option-text strong {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.visibility-option-text small {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.custom-radio {
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid var(--text-muted);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+}
+
+.visibility-option:has(input:checked) .custom-radio {
+    border-color: var(--primary);
+}
+
+.visibility-option:has(input:checked) .custom-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.privacy-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* SECURITY SETTING ROWS */
+
+.security-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 4px 0;
+}
+
+.security-setting-row strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.security-setting-row p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.security-setting-row .btn {
+    flex-shrink: 0;
+}
+
+.password-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    margin-top: 18px;
+    border-radius: 8px;
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.password-info svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--primary);
+    margin-top: 1px;
+}
+
+/* TWO FACTOR STATUS */
+
+.security-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 17px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status-indicator.off {
+    background: #D45B5B;
+}
+
+.status-indicator.on {
+    background: #3D9B76;
+}
+
+/* ACTIVITY AND DEVICES */
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 9px;
+    background: var(--surface-secondary);
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.activity-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.activity-details {
+    flex: 1;
+}
+
+.activity-details strong {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+}
+
+.activity-details p {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.current-session {
+    font-size: 11px;
+    font-weight: 600;
+    color: #3D9B76;
+    background: rgba(61, 155, 118, 0.12);
+    padding: 6px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .privacy-section {
+        padding: 18px;
+    }
+
+    .visibility-options {
+        grid-template-columns: 1fr;
+    }
+
+    .security-setting-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .security-setting-row .btn {
+        width: 100%;
+    }
+
+    .activity-item {
+        flex-wrap: wrap;
+    }
+
+    .current-session {
+        margin-left: 54px;
+    }
+}

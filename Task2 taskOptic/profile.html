@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | TaskOptic</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/profile.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">
+            <img src="assets/TO logo.png" alt="TaskOptic logo">
+            </span>
+            <span class="brand-name">Task<span>Optic</span></span>
+        </a>
+
+        <div class="sidebar-content">
+            <div class="nav-group">
+                <p class="nav-heading">MAIN MENU</p>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link" data-page="dashboard">
+                        <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                    </a>
+                    <a href="my-tasks.html" class="nav-link" data-page="tasks">
+                        <i data-lucide="list-checks"></i><span>My Tasks</span>
+                        
+                    </a>
+                    <a href="calendar.html" class="nav-link" data-page="calendar">
+                        <i data-lucide="calendar-days"></i><span>Calendar</span>
+                    </a>
+                    <a href="today.html" class="nav-link" data-page="today">
+                        <i data-lucide="sun"></i><span>Today</span>
+                    </a>
+                    <a href="kanban.html" class="nav-link" data-page="kanban">
+                        <i data-lucide="columns-3"></i><span>Kanban Board</span>
+                    </a>
+                    <a href="productivity.html" class="nav-link" data-page="productivity">
+                        <i data-lucide="chart-no-axes-combined"></i><span>Productivity</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group personal-group">
+                <p class="nav-heading">PERSONAL</p>
+                <nav class="nav-links">
+                    <a href="recycle-bin.html" class="nav-link" data-page="recycle">
+                        <i data-lucide="trash-2"></i><span>Recycle Bin</span>
+                    </a>
+                    <a href="settings.html" class="nav-link" data-page="settings">
+                        <i data-lucide="settings"></i><span>Settings</span>
+                    </a>
+                    <a href="profile.html" class="nav-link active" data-page="profile">
+                        <i data-lucide="user-round"></i><span>Profile</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-tip">
+                <div class="tip-icon"><i data-lucide="lightbulb"></i></div>
+                <h4>Stay focused!</h4>
+                <p>Small steps every day lead to big results.</p>
+                <div class="tip-decoration"></div>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+    <div class="topbar-left">
+        <div class="breadcrumb">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right"></i>
+            <strong>Profile</strong>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" id="dashboard-search"
+                placeholder="Search tasks & projects..."
+                aria-label="Search tasks" autocomplete="off">
+            <span class="search-shortcut">/</span>
+        </div>
+
+        <button class="icon-button theme-toggle" id="theme-toggle"
+            aria-label="Switch theme" title="Switch theme">
+            <i data-lucide="moon" class="theme-icon"></i>
+        </button>
+
+        <button class="icon-button notification-button"
+            id="notification-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot" id="notification-dot"></span>
+        </button>
+
+        <div class="profile-mini">
+            <div class="avatar">H</div>
+            <div class="profile-mini-info">
+                <strong>My Workspace</strong>
+                <span>Personal account</span>
+            </div>
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </div>
+</header>
+
+
+        <!-- PROFILE CONTENT -->
+        <div class="page-content profile-page">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">ACCOUNT SETTINGS</span>
+                    <h1>My Profile</h1>
+                    <p>Manage your personal information and account details.</p>
+                </div>
+            </div>
+
+
+            <!-- PROFILE OVERVIEW -->
+            <section class="card profile-overview">
+
+                <div class="profile-cover"></div>
+
+                <div class="profile-overview-content">
+
+                    <div class="profile-avatar-wrapper">
+                        <div class="profile-avatar" id="profile-avatar">
+                            H
+                        </div>
+
+                        <button class="avatar-edit-btn"
+                                id="avatar-edit-btn"
+                                aria-label="Edit profile picture">
+                            <i data-lucide="camera"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-identity">
+
+                        <div class="profile-name-row">
+                            <h2 id="display-name">Hasini</h2>
+                            <span class="profile-status">
+                                <span></span> Active
+                            </span>
+                        </div>
+
+                        <p id="display-username">@hasini</p>
+
+                        <span class="profile-member">
+                            <i data-lucide="calendar-days"></i>
+                            Member since November 2026
+                        </span>
+
+                    </div>
+
+                    <button class="btn btn-primary" id="edit-profile-btn">
+                        <i data-lucide="square-pen"></i>
+                        Edit Profile
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE GRID -->
+            <div class="profile-grid">
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="card profile-section personal-section">
+
+                    <div class="profile-section-heading">
+
+                        <div>
+                            <h3>Personal Information</h3>
+                            <p>Your basic account information.</p>
+                        </div>
+
+                        <span class="section-icon">
+                            <i data-lucide="user-round"></i>
+                        </span>
+
+                    </div>
+
+
+                    <form id="profile-form">
+
+                        <div class="profile-form-grid">
+
+                            <div class="form-group">
+                                <label for="full-name">Full Name</label>
+                                <input type="text" id="full-name"
+                                       name="fullName"
+                                       placeholder="Enter your name"
+                                       value="Hasini"
+                                       disabled>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username"
+                                       name="username"
+                                       placeholder="Enter username"
+                                       value="hasini"
+                                       disabled>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email"
+                                       name="email"
+                                       placeholder="Enter email address"
+                                       disabled>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone"
+                                       name="phone"
+                                       placeholder="Enter phone number"
+                                       disabled>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="bio">About Me</label>
+                                <textarea id="bio" name="bio"
+                                          rows="3"
+                                          placeholder="Write something about yourself..."
+                                          disabled></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="profile-form-actions" id="profile-form-actions"
+                             hidden>
+
+                            <button type="button" class="btn btn-outline"
+                                    id="cancel-edit-btn">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i data-lucide="save"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ACCOUNT DETAILS -->
+                <section class="card profile-section account-section">
+
+                    <div class="profile-section-heading">
+
+                        <div>
+                            <h3>Account Overview</h3>
+                            <p>Your TaskOptic account details.</p>
+                        </div>
+
+                        <span class="section-icon">
+                            <i data-lucide="badge-check"></i>
+                        </span>
+
+                    </div>
+
+
+                    <div class="account-detail-list">
+
+                        <div class="account-detail-item">
+                            <span class="detail-icon">
+                                <i data-lucide="user-check"></i>
+                            </span>
+
+                            <div>
+                                <span>Account Type</span>
+                                <strong>Personal Account</strong>
+                            </div>
+                        </div>
+
+                        <div class="account-detail-item">
+                            <span class="detail-icon">
+                                <i data-lucide="calendar"></i>
+                            </span>
+
+                            <div>
+                                <span>Joined On</span>
+                                <strong>November 2026</strong>
+                            </div>
+                        </div>
+
+                        <div class="account-detail-item">
+                            <span class="detail-icon">
+                                <i data-lucide="shield-check"></i>
+                            </span>
+
+                            <div>
+                                <span>Account Status</span>
+                                <strong class="account-active">Active</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- PRODUCTIVITY SUMMARY -->
+            <section class="card profile-section profile-productivity">
+
+                <div class="profile-section-heading">
+
+                    <div>
+                        <h3>My Productivity</h3>
+                        <p>A quick look at your task management progress.</p>
+                    </div>
+
+                    <a href="productivity.html" class="text-link">
+                        View Analytics
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="profile-stats-grid">
+
+                    <div class="profile-stat-card">
+                        <span class="profile-stat-icon blue-icon">
+                            <i data-lucide="list-checks"></i>
+                        </span>
+
+                        <div>
+                            <strong id="profile-total-tasks">0</strong>
+                            <span>Total Tasks</span>
+                        </div>
+                    </div>
+
+
+                    <div class="profile-stat-card">
+                        <span class="profile-stat-icon green-icon">
+                            <i data-lucide="check-circle-2"></i>
+                        </span>
+
+                        <div>
+                            <strong id="profile-completed-tasks">0</strong>
+                            <span>Completed Tasks</span>
+                        </div>
+                    </div>
+
+
+                    <div class="profile-stat-card">
+                        <span class="profile-stat-icon orange-icon">
+                            <i data-lucide="clock-3"></i>
+                        </span>
+
+                        <div>
+                            <strong id="profile-pending-tasks">0</strong>
+                            <span>Pending Tasks</span>
+                        </div>
+                    </div>
+
+
+                    <div class="profile-stat-card">
+                        <span class="profile-stat-icon purple-icon">
+                            <i data-lucide="trending-up"></i>
+                        </span>
+
+                        <div>
+                            <strong id="profile-completion-rate">0%</strong>
+                            <span>Completion Rate</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACCOUNT MANAGEMENT -->
+            <section class="card profile-section management-section">
+
+                <div class="profile-section-heading">
+
+                    <div>
+                        <h3>Account Management</h3>
+                        <p>Manage your account security and preferences.</p>
+                    </div>
+
+                    <span class="section-icon">
+                        <i data-lucide="settings-2"></i>
+                    </span>
+
+                </div>
+
+
+                <div class="management-list">
+
+                    <!-- PRIVACY -->
+                    <a href="privacy.html" class="management-item">
+
+                        <span class="management-icon security-icon">
+                            <i data-lucide="shield-check"></i>
+                        </span>
+
+                        <div class="management-details">
+                            <strong>Privacy & Security</strong>
+                            <span>Manage account visibility and security settings.</span>
+                        </div>
+
+                        <i data-lucide="chevron-right"></i>
+
+                    </a>
+
+
+                    <!-- SETTINGS -->
+                    <a href="settings.html" class="management-item">
+
+                        <span class="management-icon settings-icon">
+                            <i data-lucide="sliders-horizontal"></i>
+                        </span>
+
+                        <div class="management-details">
+                            <strong>Preferences</strong>
+                            <span>Manage your application preferences.</span>
+                        </div>
+
+                        <i data-lucide="chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACCOUNT ACTIONS -->
+            <section class="card profile-section danger-section">
+
+                <div class="profile-section-heading">
+
+                    <div>
+                        <h3>Account Actions</h3>
+                        <p>Manage your account access and data.</p>
+                    </div>
+
+                    <span class="section-icon danger-heading-icon">
+                        <i data-lucide="alert-circle"></i>
+                    </span>
+
+                </div>
+
+
+                <div class="account-action-row">
+
+                    <div class="action-description">
+                        <strong>Log Out</strong>
+                        <span>Sign out of your current session.</span>
+                    </div>
+
+                    <button class="btn btn-outline logout-btn"
+                            id="logout-btn">
+                        <i data-lucide="log-out"></i>
+                        Log Out
+                    </button>
+
+                </div>
+
+
+                <div class="account-action-row delete-row">
+
+                    <div class="action-description">
+                        <strong>Delete Account</strong>
+                        <span>Permanently remove your account information.</span>
+                    </div>
+
+                    <button class="btn btn-danger"
+                            id="delete-account-btn">
+                        <i data-lucide="trash-2"></i>
+                        Delete Account
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="profile-footer">
+                TaskOptic · Designed to keep you focused.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/theme.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

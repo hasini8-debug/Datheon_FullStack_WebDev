@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycle Bin | TaskOptic</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/recycle-bin.css">
+
+    <script src="js/theme.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">
+            <img src="assets/TO logo.png" alt="TaskOptic logo">
+            </span>
+            <span class="brand-name">Task<span>Optic</span></span>
+        </a>
+
+        <div class="sidebar-content">
+            <div class="nav-group">
+                <p class="nav-heading">MAIN MENU</p>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link" data-page="dashboard">
+                        <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                    </a>
+                    <a href="my-tasks.html" class="nav-link" data-page="tasks">
+                        <i data-lucide="list-checks"></i><span>My Tasks</span>
+                        
+                    </a>
+                    <a href="calendar.html" class="nav-link" data-page="calendar">
+                        <i data-lucide="calendar-days"></i><span>Calendar</span>
+                    </a>
+                    <a href="today.html" class="nav-link" data-page="today">
+                        <i data-lucide="sun"></i><span>Today</span>
+                    </a>
+                    <a href="kanban.html" class="nav-link" data-page="kanban">
+                        <i data-lucide="columns-3"></i><span>Kanban Board</span>
+                    </a>
+                    <a href="productivity.html" class="nav-link" data-page="productivity">
+                        <i data-lucide="chart-no-axes-combined"></i><span>Productivity</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group personal-group">
+                <p class="nav-heading">PERSONAL</p>
+                <nav class="nav-links">
+                    <a href="recycle-bin.html" class="nav-link active" data-page="recycle">
+                        <i data-lucide="trash-2"></i><span>Recycle Bin</span>
+                    </a>
+                    <a href="settings.html" class="nav-link" data-page="settings">
+                        <i data-lucide="settings"></i><span>Settings</span>
+                    </a>
+                    <a href="profile.html" class="nav-link" data-page="profile">
+                        <i data-lucide="user-round"></i><span>Profile</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-tip">
+                <div class="tip-icon"><i data-lucide="lightbulb"></i></div>
+                <h4>Stay focused!</h4>
+                <p>Small steps every day lead to big results.</p>
+                <div class="tip-decoration"></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+       <header class="topbar">
+    <div class="topbar-left">
+        <div class="breadcrumb">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right"></i>
+            <strong>Recycle Bin</strong>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" id="dashboard-search"
+                placeholder="Search tasks & projects..."
+                aria-label="Search tasks" autocomplete="off">
+            <span class="search-shortcut">/</span>
+        </div>
+
+        <button class="icon-button theme-toggle" id="theme-toggle"
+            aria-label="Switch theme" title="Switch theme">
+            <i data-lucide="moon" class="theme-icon"></i>
+        </button>
+
+        <button class="icon-button notification-button"
+            id="notification-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot" id="notification-dot"></span>
+        </button>
+
+        <div class="profile-mini">
+            <div class="avatar">H</div>
+            <div class="profile-mini-info">
+                <strong>My Workspace</strong>
+                <span>Personal account</span>
+            </div>
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </div>
+</header>
+
+        <section class="recycle-page">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">TASK MANAGEMENT</span>
+                    <h1>Recycle Bin<span class="heading-period">.</span></h1></h1>
+                    <p>Manage deleted tasks and restore anything you still need.</p>
+                </div>
+
+                <button class="btn btn-danger-outline" id="empty-bin-btn">
+                    Empty Recycle Bin
+                </button>
+            </div>
+
+            <div class="recycle-info">
+                <div class="recycle-info-icon">ⓘ</div>
+                <div>
+                    <strong>Your deleted tasks live here.</strong>
+                    <p>Restore tasks to move them back to My Tasks, or permanently delete them when they're no longer needed.</p>
+                </div>
+            </div>
+
+            <div class="recycle-stats">
+                <div class="recycle-stat-card">
+                    <div class="stat-icon deleted-icon">▣</div>
+                    <div>
+                        <span>Deleted Tasks</span>
+                        <h2 id="deleted-count">0</h2>
+                    </div>
+                </div>
+
+                <div class="recycle-stat-card">
+                    <div class="stat-icon restored-icon">↶</div>
+                    <div>
+                        <span>Ready to Restore</span>
+                        <h2 id="restore-count">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recycle-toolbar">
+                <div class="recycle-search">
+                    <span>⌕</span>
+                    <input type="text" id="search-deleted"
+                           placeholder="Search deleted tasks...">
+                </div>
+
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                </select>
+
+                <select id="sort-filter">
+                    <option value="newest">Recently Deleted</option>
+                    <option value="oldest">Oldest Deleted</option>
+                    <option value="az">Name: A–Z</option>
+                </select>
+            </div>
+
+            <div class="deleted-section">
+                <div class="deleted-section-heading">
+                    <div>
+                        <h2>Deleted Tasks</h2>
+                        <p id="result-count">0 tasks</p>
+                    </div>
+                </div>
+
+                <div id="deleted-tasks-list" class="deleted-tasks-list"></div>
+
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-state-icon">▣</div>
+                    <h3>Your Recycle Bin is empty</h3>
+                    <p>Tasks you delete will appear here. You can restore them anytime.</p>
+                    <a href="tasks.html" class="btn btn-primary">Go to My Tasks</a>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/theme.js"></script>
+<script src="js/app.js"></script>
+<script src="js/recycle-bin.js"></script>
+</body>
+</html>

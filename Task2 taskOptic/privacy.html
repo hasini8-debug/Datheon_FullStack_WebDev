@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy & Security | TaskOptic</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/privacy.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">
+            <img src="assets/TO logo.png" alt="TaskOptic logo">
+            </span>
+            <span>TaskOptic</span>
+        </a>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">WORKSPACE</p>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+                <a href="tasks.html" class="nav-link"><i data-lucide="list-todo"></i><span>My Tasks</span></a>
+                <a href="calendar.html" class="nav-link"><i data-lucide="calendar-days"></i><span>Calendar</span></a>
+                <a href="today.html" class="nav-link"><i data-lucide="sun"></i><span>Today</span></a>
+                <a href="kanban.html" class="nav-link"><i data-lucide="columns-3"></i><span>Kanban Board</span></a>
+                <a href="productivity.html" class="nav-link"><i data-lucide="chart-no-axes-combined"></i><span>Productivity</span></a>
+                <a href="recycle-bin.html" class="nav-link"><i data-lucide="trash-2"></i><span>Recycle Bin</span></a>
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">PREFERENCES</p>
+            <nav class="sidebar-nav">
+                <a href="settings.html" class="nav-link"><i data-lucide="settings"></i><span>Settings</span></a>
+                <a href="profile.html" class="nav-link active"><i data-lucide="user-round"></i><span>Profile</span></a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar">H</div>
+                <div class="user-details">
+                    <strong>Hasini</strong>
+                    <span>My account</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="menu-toggle" aria-label="Toggle menu">
+                    <i data-lucide="menu"></i>
+                </button>
+                <span class="breadcrumb">Profile / <strong>Privacy &amp; Security</strong></span>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">
+                    <i data-lucide="moon"></i>
+                </button>
+                <div class="topbar-avatar">H</div>
+            </div>
+        </header>
+
+        <div class="page-content privacy-page">
+
+            <a href="profile.html" class="back-link">
+                <i data-lucide="arrow-left"></i>
+                Back to Profile
+            </a>
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">ACCOUNT SETTINGS</span>
+                    <h1>Privacy &amp; Security</h1>
+                    <p>Manage your account visibility and keep your information secure.</p>
+                </div>
+            </div>
+
+            <!-- ACCOUNT VISIBILITY -->
+            <section class="card privacy-section">
+                <div class="privacy-section-heading">
+                    <div class="privacy-heading-icon"><i data-lucide="eye"></i></div>
+                    <div>
+                        <h3>Account Visibility</h3>
+                        <p>Choose who can view your profile and public information.</p>
+                    </div>
+                </div>
+
+                <div class="visibility-options">
+                    <label class="visibility-option">
+                        <input type="radio" name="visibility" value="public">
+                        <span class="visibility-option-icon"><i data-lucide="globe"></i></span>
+                        <span class="visibility-option-text">
+                            <strong>Public account</strong>
+                            <small>Anyone can view your public profile.</small>
+                        </span>
+                        <span class="custom-radio"></span>
+                    </label>
+
+                    <label class="visibility-option">
+                        <input type="radio" name="visibility" value="private">
+                        <span class="visibility-option-icon"><i data-lucide="lock"></i></span>
+                        <span class="visibility-option-text">
+                            <strong>Private account</strong>
+                            <small>Your profile remains private.</small>
+                        </span>
+                        <span class="custom-radio"></span>
+                    </label>
+                </div>
+
+                <p class="privacy-note" id="visibility-status">
+                    Your profile is currently private.
+                </p>
+            </section>
+
+            <!-- PASSWORD -->
+            <section class="card privacy-section">
+                <div class="privacy-section-heading">
+                    <div class="privacy-heading-icon"><i data-lucide="key-round"></i></div>
+                    <div>
+                        <h3>Password</h3>
+                        <p>Keep your account protected with a strong password.</p>
+                    </div>
+                </div>
+
+                <div class="security-setting-row">
+                    <div>
+                        <strong>Change password</strong>
+                        <p>Update your password regularly to keep your account safe.</p>
+                    </div>
+                    <button class="btn btn-outline" id="change-password-btn">
+                        Change password
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="password-info">
+                    <i data-lucide="info"></i>
+                    <span>Password management requires a secure authentication system. This frontend prototype does not store passwords.</span>
+                </div>
+            </section>
+
+            <!-- TWO FACTOR AUTHENTICATION -->
+            <section class="card privacy-section">
+                <div class="privacy-section-heading">
+                    <div class="privacy-heading-icon"><i data-lucide="shield-check"></i></div>
+                    <div>
+                        <h3>Two-Factor Authentication</h3>
+                        <p>Add another layer of protection to your account.</p>
+                    </div>
+                </div>
+
+                <div class="security-setting-row">
+                    <div>
+                        <strong>Two-factor authentication (2FA)</strong>
+                        <p>Require a second verification step when signing in.</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="two-factor-toggle">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="security-status" id="two-factor-status">
+                    <span class="status-indicator off"></span>
+                    <span>Two-factor authentication is currently disabled.</span>
+                </div>
+
+                <div class="password-info">
+                    <i data-lucide="info"></i>
+                    <span>Actual verification codes and 2FA protection require backend authentication support.</span>
+                </div>
+            </section>
+
+            <!-- LOGIN ACTIVITY -->
+            <section class="card privacy-section">
+                <div class="privacy-section-heading">
+                    <div class="privacy-heading-icon"><i data-lucide="activity"></i></div>
+                    <div>
+                        <h3>Login Activity</h3>
+                        <p>Keep track of account sign-in activity.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon"><i data-lucide="monitor"></i></div>
+                    <div class="activity-details">
+                        <strong>Current device</strong>
+                        <p>This device · Browser session</p>
+                    </div>
+                    <span class="current-session">Current session</span>
+                </div>
+            </section>
+
+            <!-- CONNECTED DEVICES -->
+            <section class="card privacy-section">
+                <div class="privacy-section-heading">
+                    <div class="privacy-heading-icon"><i data-lucide="laptop"></i></div>
+                    <div>
+                        <h3>Connected Devices</h3>
+                        <p>Review devices connected to your account.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon"><i data-lucide="monitor-smartphone"></i></div>
+                    <div class="activity-details">
+                        <strong>This device</strong>
+                        <p>Current browser session</p>
+                    </div>
+                    <span class="current-session">Active</span>
+                </div>
+            </section>
+
+            <footer class="profile-footer">
+                TaskOptic · Designed to keep you focused.
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/privacy.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

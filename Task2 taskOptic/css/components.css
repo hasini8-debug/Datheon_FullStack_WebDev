@@ -1,0 +1,625 @@
+
+/* ==========================================
+   ICON BUTTONS & BRAND
+========================================== */
+
+.icon-button {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: var(--text-secondary);
+    background: transparent;
+    border-radius: 9px;
+    transition: all var(--transition);
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.icon-button:hover {
+    background: var(--surface-secondary);
+    color: var(--primary);
+}
+
+.icon-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ==========================================
+   SEARCH BOX
+========================================== */
+
+.search-box {
+    width: 245px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 10px;
+}
+
+.search-box > svg {
+    width: 15px;
+    color: var(--text-muted);
+}
+
+.search-box input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 9px;
+}
+
+.search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-shortcut {
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+}
+
+/* ==========================================
+   NOTIFICATION DOT
+========================================== */
+
+.notification-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    background: var(--red);
+    border: 1px solid var(--surface);
+    border-radius: 50%;
+}
+
+/* ==========================================
+   PRIMARY BUTTON
+========================================== */
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: var(--primary);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: all var(--transition);
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+}
+
+.primary-button:active {
+    transform: scale(0.97);
+}
+
+.primary-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* ==========================================
+   PANELS & STAT CARDS
+========================================== */
+
+.panel,
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow 220ms ease,
+        transform 220ms ease;
+}
+
+.panel {
+    padding: 20px;
+    min-width: 0;
+}
+
+.panel:hover,
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.panel-header h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.panel-header p {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+/* ==========================================
+   SELECT BUTTON
+========================================== */
+
+.select-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    color: var(--text-secondary);
+    background: var(--surface-secondary);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 9px;
+    transition: all 180ms ease;
+}
+
+.select-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.select-button:active {
+    transform: scale(0.97);
+}
+
+.select-button svg {
+    width: 13px;
+}
+
+.small-icon {
+    width: 28px;
+    height: 28px;
+}
+
+/* ==========================================
+   TEXT BUTTON
+========================================== */
+
+.text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+    background: transparent;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.text-button svg {
+    width: 13px;
+    transition: transform 180ms ease;
+}
+
+.text-button:hover {
+    text-decoration: underline;
+}
+
+.text-button:hover svg {
+    transform: translateX(3px);
+}
+
+/* ==========================================
+   TASK PRIORITY
+========================================== */
+
+.task-priority {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.priority-high {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+.priority-medium {
+    background: var(--orange-light);
+    color: var(--orange);
+}
+
+.priority-low {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.priority-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.priority-dot.high {
+    background: var(--red);
+}
+
+.priority-dot.medium {
+    background: var(--orange);
+}
+
+.priority-dot.low {
+    background: var(--green);
+}
+
+/* ==========================================
+   THEME TRANSITION BUBBLE
+========================================== */
+
+.theme-transition-bubble {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    transform: scale(0);
+    transform-origin: center;
+    animation: themeBubble 1s cubic-bezier(.3,.8,.3,1) forwards;
+}
+
+@keyframes themeBubble {
+    0% {
+        transform: scale(0);
+        opacity: .8;
+    }
+
+    75% {
+        opacity: .35;
+    }
+
+    100% {
+        transform: scale(100);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   NOTIFICATION CENTRE
+========================================== */
+
+.notification-panel {
+    position: fixed;
+    top: 70px;
+    right: 24px;
+    width: 370px;
+    max-width: calc(100vw - 28px);
+    max-height: 520px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(20, 35, 60, 0.16);
+    z-index: 9999;
+    font-family: 'Inter', sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.notification-panel.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.notification-panel[hidden] {
+    display: none !important;
+}
+
+/* HEADER */
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.notification-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    color: var(--text-primary);
+}
+
+.notification-header p {
+    font-size: 12px;
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.notification-close {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.notification-close:hover {
+    background: var(--background);
+}
+
+/* ACTIONS */
+
+.notification-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.notification-actions button {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notification-actions button:hover {
+    text-decoration: underline;
+}
+
+/* CONTENT */
+
+.notification-content {
+    padding: 5px 0;
+}
+
+.notification-content:empty {
+    display: none;
+}
+
+/* NOTIFICATION ITEMS */
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    position: relative;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item:hover {
+    background: var(--background);
+}
+
+.notification-item.unread {
+    background: var(--primary-light);
+}
+
+.notification-item.read {
+    opacity: 0.75;
+}
+
+/* NOTIFICATION ICONS */
+
+.notification-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.notification-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.notification-item.overdue .notification-icon {
+    background: #FEECEC;
+    color: #DC4444;
+}
+
+.notification-item.upcoming .notification-icon {
+    background: #FFF4DF;
+    color: #C58A16;
+}
+
+.notification-item.completed .notification-icon {
+    background: #E8F7EF;
+    color: #24945A;
+}
+
+/* NOTIFICATION TEXT */
+
+.notification-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-details strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.notification-details p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.55;
+    margin: 3px 0 0;
+    overflow-wrap: anywhere;
+}
+
+/* UNREAD INDICATOR */
+
+.notification-unread-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    margin: 5px 2px 0 0;
+}
+
+/* EMPTY STATE */
+
+.notification-empty {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.notification-empty svg {
+    width: 30px;
+    height: 30px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.notification-empty h4 {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin: 0 0 6px;
+}
+
+.notification-empty p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* NOTIFICATION SCROLLBAR */
+
+.notification-panel::-webkit-scrollbar {
+    width: 5px;
+}
+
+.notification-panel::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   SIDEBAR ACTIVE INDICATOR
+   STABLE ACTIVE HIGHLIGHT
+========================================== */
+
+.nav-links {
+    position: relative;
+}
+
+.nav-link {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    transform: none;
+    padding-left: 11px;
+    transition: color 220ms ease, background-color 220ms ease;
+}
+
+.nav-link.active {
+    color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 9px;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+    transform: none;
+}
+
+/* ==========================================
+   RESPONSIVE NOTIFICATIONS
+========================================== */
+
+@media (max-width: 480px) {
+    .notification-panel {
+        right: 12px;
+        top: 65px;
+        width: calc(100vw - 24px);
+        max-height: 75vh;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-transition-bubble {
+        display: none;
+        animation: none;
+    }
+
+    .notification-panel,
+    .notification-item,
+    .nav-link {
+        transition: none;
+    }
+}

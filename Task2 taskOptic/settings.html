@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | TaskOptic</title>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/settings.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">
+            <img src="assets/TO logo.png" alt="TaskOptic logo">
+            </span>
+            <span class="brand-name">Task<span>Optic</span></span>
+        </a>
+
+        <div class="sidebar-content">
+            <div class="nav-group">
+                <p class="nav-heading">MAIN MENU</p>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link" data-page="dashboard">
+                        <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                    </a>
+                    <a href="my-tasks.html" class="nav-link" data-page="tasks">
+                        <i data-lucide="list-checks"></i><span>My Tasks</span>
+                        
+                    </a>
+                    <a href="calendar.html" class="nav-link" data-page="calendar">
+                        <i data-lucide="calendar-days"></i><span>Calendar</span>
+                    </a>
+                    <a href="today.html" class="nav-link" data-page="today">
+                        <i data-lucide="sun"></i><span>Today</span>
+                    </a>
+                    <a href="kanban.html" class="nav-link" data-page="kanban">
+                        <i data-lucide="columns-3"></i><span>Kanban Board</span>
+                    </a>
+                    <a href="productivity.html" class="nav-link" data-page="productivity">
+                        <i data-lucide="chart-no-axes-combined"></i><span>Productivity</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-group personal-group">
+                <p class="nav-heading">PERSONAL</p>
+                <nav class="nav-links">
+                    <a href="recycle-bin.html" class="nav-link" data-page="recycle">
+                        <i data-lucide="trash-2"></i><span>Recycle Bin</span>
+                    </a>
+                    <a href="settings.html" class="nav-link active" data-page="settings">
+                        <i data-lucide="settings"></i><span>Settings</span>
+                    </a>
+                    <a href="profile.html" class="nav-link" data-page="profile">
+                        <i data-lucide="user-round"></i><span>Profile</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-tip">
+                <div class="tip-icon"><i data-lucide="lightbulb"></i></div>
+                <h4>Stay focused!</h4>
+                <p>Small steps every day lead to big results.</p>
+                <div class="tip-decoration"></div>
+            </div>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+    <div class="topbar-left">
+        <div class="breadcrumb">
+            <span>Workspace</span>
+            <i data-lucide="chevron-right"></i>
+            <strong>Settings</strong>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" id="dashboard-search"
+                placeholder="Search tasks & projects..."
+                aria-label="Search tasks" autocomplete="off">
+            <span class="search-shortcut">/</span>
+        </div>
+
+        <button class="icon-button theme-toggle" id="theme-toggle"
+            aria-label="Switch theme" title="Switch theme">
+            <i data-lucide="moon" class="theme-icon"></i>
+        </button>
+
+        <button class="icon-button notification-button"
+            id="notification-button" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot" id="notification-dot"></span>
+        </button>
+
+        <div class="profile-mini">
+            <div class="avatar">H</div>
+            <div class="profile-mini-info">
+                <strong>My Workspace</strong>
+                <span>Personal account</span>
+            </div>
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </div>
+</header>
+
+        <!-- SETTINGS CONTENT -->
+        <div class="settings-page">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">PREFERENCES</span>
+                    <h1>Settings</h1>
+                    <p>Customize your TaskOptic experience.</p>
+                </div>
+            </div>
+
+            <!-- APPEARANCE -->
+            <section class="settings-section card" id="appearance">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="palette"></i>
+                    </div>
+
+                    <div>
+                        <h3>Appearance</h3>
+                        <p>Personalize the look and feel of your workspace.</p>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <strong>Theme</strong>
+                        <span>Choose your preferred appearance.</span>
+                    </div>
+
+                    <div class="theme-options">
+                        <button class="theme-option" data-theme-option="light">
+                            <i data-lucide="sun"></i>
+                            Light
+                        </button>
+
+                        <button class="theme-option" data-theme-option="dark">
+                            <i data-lucide="moon"></i>
+                            Dark
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TASK PREFERENCES -->
+            <section class="settings-section card" id="task-preferences">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="list-checks"></i>
+                    </div>
+
+                    <div>
+                        <h3>Task Preferences</h3>
+                        <p>Choose how you want to organize and manage tasks.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="setting-field">
+                        <label for="default-priority">Default task priority</label>
+                        <select id="default-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="default-category">Default category</label>
+                        <select id="default-category">
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="study" selected>Study</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="default-sort">Default task sorting</label>
+                        <select id="default-sort">
+                            <option value="due-date">Due date</option>
+                            <option value="priority">Priority</option>
+                            <option value="created-date">Recently created</option>
+                            <option value="alphabetical">Alphabetical</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="tasks-per-page">Tasks displayed per page</label>
+                        <select id="tasks-per-page">
+                            <option value="5">5 tasks</option>
+                            <option value="10" selected>10 tasks</option>
+                            <option value="20">20 tasks</option>
+                            <option value="all">All tasks</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="settings-section card" id="notifications">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="bell"></i>
+                    </div>
+
+                    <div>
+                        <h3>Notifications & Reminders</h3>
+                        <p>Manage your task reminder preferences.</p>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <strong>Enable reminders</strong>
+                        <span>Allow reminder preferences to be enabled.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="reminders-enabled" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <strong>Due date reminders</strong>
+                        <span>Keep track of tasks approaching their deadlines.</span>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="due-reminders" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <strong>Reminder timing</strong>
+                        <span>Choose when you prefer to be reminded.</span>
+                    </div>
+
+                    <select id="reminder-timing" class="compact-select">
+                        <option value="ontime">At due time</option>
+                        <option value="15min">15 minutes before</option>
+                        <option value="30min" selected>30 minutes before</option>
+                        <option value="1hour">1 hour before</option>
+                        <option value="1day">1 day before</option>
+                    </select>
+                </div>
+
+                <p class="settings-note">
+                    These preferences are saved locally. They do not send
+                    system notifications or reminders in the background.
+                </p>
+
+            </section>
+
+            <!-- CALENDAR -->
+            <section class="settings-section card" id="calendar-settings">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+
+                    <div>
+                        <h3>Calendar & Productivity</h3>
+                        <p>Personalize your planning and productivity goals.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="setting-field">
+                        <label for="week-start">Week starts on</label>
+                        <select id="week-start">
+                            <option value="monday" selected>Monday</option>
+                            <option value="sunday">Sunday</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="working-days">Working days</label>
+                        <select id="working-days">
+                            <option value="weekdays" selected>Monday – Friday</option>
+                            <option value="six-days">Monday – Saturday</option>
+                            <option value="everyday">Every day</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="daily-goal">Daily task completion goal</label>
+                        <select id="daily-goal">
+                            <option value="3">3 tasks</option>
+                            <option value="5" selected>5 tasks</option>
+                            <option value="8">8 tasks</option>
+                            <option value="10">10 tasks</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- DATA & STORAGE -->
+            <section class="settings-section card" id="data-storage">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <div>
+                        <h3>Data & Storage</h3>
+                        <p>Manage your locally stored TaskOptic information.</p>
+                    </div>
+                </div>
+
+                <div class="storage-info">
+                    <div class="storage-icon">
+                        <i data-lucide="hard-drive"></i>
+                    </div>
+
+                    <div>
+                        <strong>Local browser storage</strong>
+                        <span>Your app data is stored in this browser.</span>
+                    </div>
+                </div>
+
+                <div class="storage-actions">
+                    <button class="btn btn-outline" id="export-data-btn">
+                        <i data-lucide="download"></i>
+                        Export Backup
+                    </button>
+
+                    <button class="btn btn-outline" id="import-data-btn">
+                        <i data-lucide="upload"></i>
+                        Import Backup
+                    </button>
+
+                    <input type="file" id="import-file" accept=".json,application/json" hidden>
+                </div>
+
+                <p class="settings-note">
+                    Export a backup before clearing browser data.
+                    Importing a backup will overwrite matching stored keys.
+                </p>
+
+                <div class="danger-zone">
+                    <div>
+                        <strong>Reset TaskOptic preferences</strong>
+                        <span>Restore settings to their default values.</span>
+                    </div>
+
+                    <button class="btn btn-danger-outline" id="reset-settings-btn">
+                        Reset Preferences
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- ABOUT -->
+            <section class="settings-section card" id="about">
+
+                <div class="settings-section-heading">
+                    <div class="settings-icon">
+                        <i data-lucide="info"></i>
+                    </div>
+
+                    <div>
+                        <h3>About TaskOptic</h3>
+                        <p>Information about your productivity workspace.</p>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-logo">
+                        <i data-lucide="check-check"></i>
+                    </div>
+
+                    <div>
+                        <h4>TaskOptic</h4>
+                        <p>Your personal productivity workspace.</p>
+                    </div>
+
+                    <span class="version-tag">Version 1.0</span>
+                </div>
+
+                <div class="about-details">
+                    <div>
+                        <span>Application</span>
+                        <strong>TaskOptic</strong>
+                    </div>
+
+                    <div>
+                        <span>Version</span>
+                        <strong>1.0.0</strong>
+                    </div>
+
+                    <div>
+                        <span>Storage</span>
+                        <strong>Browser Local Storage</strong>
+                    </div>
+                </div>
+
+                <p class="about-footer">
+                    Designed to help you plan better, stay organized and
+                    accomplish more every day.
+                </p>
+
+            </section>
+
+            <div class="settings-footer">
+                <span>TaskOptic Settings</span>
+                <span>Changes are saved in your browser.</span>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
